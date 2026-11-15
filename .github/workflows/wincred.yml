@@ -1,0 +1,24 @@
+name: Windows Credential Manager
+
+on:
+  push:
+    branches: [wincred-size-test]
+  workflow_dispatch:
+
+jobs:
+  wincred:
+    name: Login session storage (wincred)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.7"
+
+      - name: Test
+        env:
+          GRANTED_WINCRED_TEST: "1"
+        run: go test -count=1 -v -run TestWinCred ./pkg/securestorage/
